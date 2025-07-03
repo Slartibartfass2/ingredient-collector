@@ -1,0 +1,6 @@
+@IngredientCollectorBackend_HostAddress = http://localhost:5120
+
+GET {{IngredientCollectorBackend_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
