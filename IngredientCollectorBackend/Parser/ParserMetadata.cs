@@ -1,4 +1,4 @@
-﻿using IngredientCollectorBackend.Model;
+using IngredientCollectorBackend.Model;
 
 namespace IngredientCollectorBackend.Parser;
 

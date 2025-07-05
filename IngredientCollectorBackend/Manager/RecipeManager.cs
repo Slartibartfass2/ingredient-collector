@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using AngleSharp.Html.Parser;
 using IngredientCollectorBackend.Model;
 using IngredientCollectorBackend.Parser;

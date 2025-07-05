@@ -1,4 +1,4 @@
-﻿namespace IngredientCollectorBackend.Model;
+namespace IngredientCollectorBackend.Model;
 
 /// <summary>
 /// Data class that holds the recipe url, the number of servings and the locale for a recipe to be parsed.

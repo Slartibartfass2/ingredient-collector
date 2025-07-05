@@ -1,4 +1,4 @@
-﻿namespace IngredientCollectorBackend.Model;
+namespace IngredientCollectorBackend.Model;
 
 /// <summary>
 /// Data class that represents the result of a <c>ParsingJob</c>.

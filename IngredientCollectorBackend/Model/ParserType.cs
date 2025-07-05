@@ -1,4 +1,4 @@
-﻿namespace IngredientCollectorBackend.Model;
+namespace IngredientCollectorBackend.Model;
 
 /// <summary>
 /// Types for parsers of supported recipe websites.

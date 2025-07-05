@@ -1,4 +1,4 @@
-﻿namespace IngredientCollectorBackend.Model;
+namespace IngredientCollectorBackend.Model;
 
 /// <summary>
 /// Data class that holds information about a single ingredient.

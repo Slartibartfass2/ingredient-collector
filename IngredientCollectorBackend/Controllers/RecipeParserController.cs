@@ -1,4 +1,4 @@
-﻿using IngredientCollectorBackend.Manager;
+using IngredientCollectorBackend.Manager;
 using IngredientCollectorBackend.Model;
 using IngredientCollectorBackend.Parser;
 using Microsoft.AspNetCore.Mvc;

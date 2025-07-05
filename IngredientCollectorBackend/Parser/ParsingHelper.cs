@@ -1,4 +1,4 @@
-﻿using AngleSharp.Dom;
+using AngleSharp.Dom;
 using IngredientCollectorBackend.Model;
 
 namespace IngredientCollectorBackend.Parser;

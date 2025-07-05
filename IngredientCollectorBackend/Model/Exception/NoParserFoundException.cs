@@ -1,4 +1,4 @@
-﻿namespace IngredientCollectorBackend.Model.Exception;
+namespace IngredientCollectorBackend.Model.Exception;
 
 /// <summary>
 /// Exception that occurs when no parser was found for the passed <c>url</c>.

@@ -1,4 +1,4 @@
-﻿namespace IngredientCollectorBackend.Model.Exception;
+namespace IngredientCollectorBackend.Model.Exception;
 
 /// <summary>
 /// Custom parent exception for all exceptions in this application.
