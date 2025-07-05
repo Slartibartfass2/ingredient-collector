@@ -3,15 +3,13 @@
 namespace IngredientCollectorBackend.Parser;
 
 /// <summary>
-/// Metadata class for IParser implementations and their supported websites.
+/// Metadata class for IParser implementations and their supported website hosts.
 /// </summary>
-/// <param name="parserType"></param>
-/// <param name="supportedWebsites"></param>
-/// <param name="parserClassType"></param>
-public class ParserMetadata(ParserType parserType, IEnumerable<string> supportedWebsites, Type parserClassType) {
+/// <param name="parserType">The type of the parser.</param>
+/// <param name="supportedWebsiteHosts">The hosts that are supported by the parser.</param>
+/// <param name="parserInstance">The parser instance.</param>
+public class ParserMetadata(ParserType parserType, IEnumerable<string> supportedWebsiteHosts, IParser parserInstance) {
     public ParserType ParserType { get; } = parserType;
-    public IEnumerable<string> SupportedWebsites { get; } = supportedWebsites;
-    private Type ParserClassType { get; } = parserClassType;
-
-    public IParser CreateParserInstance() => (IParser)Activator.CreateInstance(ParserClassType);
+    public IEnumerable<string> SupportedWebsiteHosts { get; } = supportedWebsiteHosts;
+    public IParser ParserInstance { get; } = parserInstance;
 }

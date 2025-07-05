@@ -1,5 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 using AngleSharp.Dom;
+using AngleSharp.Html.Dom;
 using AngleSharp.Text;
 using IngredientCollectorBackend.Model;
 
@@ -12,7 +13,7 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
     [GeneratedRegex("[0-9]+")]
     private static partial Regex ServingsRegex();
 
-    public RecipeParsingResult ParseRecipe(Document document, ParsingJob job) {
+    public RecipeParsingResult ParseRecipe(IHtmlDocument document, ParsingJob job) {
         var recipeNameElements = document.GetElementsByClassName("kptn-recipetitle");
         var servingsElements = document.GetElementsByClassName("kptn-person-count");
         var listContainers = document.GetElementsByClassName("col-md-offset-3");
