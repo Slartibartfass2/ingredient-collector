@@ -31,7 +31,6 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
         var servingsDescription = servingsElements.First().TextContent.Trim();
         var servingsMatch = ServingsRegex().Match(servingsDescription).Value;
         var servings = int.Parse(servingsMatch);
-        var servingsMultiplier = job.Servings / servings;
 
         // Ingredients
         var ingredientElements = listContainers[2].Children.Skip(2);
@@ -39,18 +38,13 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
         return ParsingHelper.CreateResultFromIngredientParsing(
             ingredientElements,
             job,
-            servingsMultiplier,
+            servings,
             recipeName,
             ParseIngredient
         );
     }
 
-    private IngredientParsingResult ParseIngredient(
-        IElement element,
-        double servingsMultiplier,
-        Uri url,
-        string locale
-    ) {
+    private IngredientParsingResult ParseIngredient(IElement element, Uri url, string locale) {
         var name = "";
         var nameElements = element.GetElementsByClassName("kptn-ingredient");
         if (nameElements.Length != 0) {
@@ -60,21 +54,18 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
             logger.LogError("No ingredient name found for recipe {Url} and element {Element}", url, element.OuterHtml);
         }
 
-        var amount = 0.0;
         var unit = "";
         var measureElements = element.GetElementsByClassName("kptn-ingredient-measure");
         if (measureElements.Length == 0) {
             // Return ingredient with only a name, e.g, 'Salt'
-            return new IngredientParsingResult([new Ingredient(amount, unit, name)]);
+            return new IngredientParsingResult([new Ingredient(0, unit, name)]);
         }
 
         var amountUnitStrings = measureElements.First().TextContent.Trim().SplitSpaces();
         var amountString = amountUnitStrings[0];
-        var parsedAmount = AmountParser.TryParseAmount(amountString, locale);
+        var amount = AmountParser.TryParseAmount(amountString, locale);
 
-        if (parsedAmount != null) {
-            amount = parsedAmount.Value * servingsMultiplier;
-        } else {
+        if (amount == null) {
             // TODO: else add log error
             logger.LogError(
                 "No ingredient amount found for recipe {Url} and element {Element}",
@@ -87,6 +78,6 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
             unit = amountUnitStrings[1];
         }
 
-        return new IngredientParsingResult([new Ingredient(amount, unit, name)]);
+        return new IngredientParsingResult([new Ingredient(amount ?? 0, unit, name)]);
     }
 }
