@@ -1,5 +1,6 @@
 using AngleSharp.Dom;
 using IngredientCollectorBackend.Model;
+using IngredientCollectorBackend.Model.Exception;
 
 namespace IngredientCollectorBackend.Parser;
 
@@ -35,5 +36,31 @@ public static class ParsingHelper {
 
         // Create resulting recipe
         return new RecipeParsingResult(new Recipe(ingredients, recipeName, job.Servings));
+    }
+
+    /// <summary>
+    /// Verifies that the elements of the recipe website are valid.
+    /// </summary>
+    /// <exception cref="InvalidWebsiteStructureException">If the recipe website structure is invalid.</exception>
+    public static void VerifyRecipeWebsiteStructure(
+        Uri url,
+        IEnumerable<IElement> recipeNameElements,
+        IEnumerable<IElement> servingsElements,
+        IEnumerable<IElement> ingredientElements
+    ) {
+        var numberOfRecipeNameElements = recipeNameElements.Count();
+        var numberOfServingsElements = servingsElements.Count();
+        var numberOfIngredientElements = ingredientElements.Count();
+
+        // There has to be at exactly one recipe name element, exactly one servings element, and at least one ingredient
+        // element
+        if (numberOfRecipeNameElements != 1 || numberOfServingsElements != 1 || numberOfIngredientElements == 0) {
+            throw new InvalidWebsiteStructureException(
+                url,
+                numberOfRecipeNameElements,
+                numberOfServingsElements,
+                numberOfIngredientElements
+            );
+        }
     }
 }

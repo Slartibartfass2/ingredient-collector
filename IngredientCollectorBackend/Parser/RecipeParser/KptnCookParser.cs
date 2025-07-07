@@ -16,13 +16,11 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
     public RecipeParsingResult ParseRecipe(IHtmlDocument document, ParsingJob job) {
         var recipeNameElements = document.GetElementsByClassName("kptn-recipetitle");
         var servingsElements = document.GetElementsByClassName("kptn-person-count");
-        var listContainers = document.GetElementsByClassName("col-md-offset-3");
+        var ingredientElements = document.GetElementsByClassName("row")
+            .Where(e => e.GetElementsByClassName("kptn-ingredient").Length > 0)
+            .ToList();
 
-        logger.LogTrace("Recipe Name Elements: {RecipeNameElements}", recipeNameElements);
-        logger.LogTrace("Serving Elements: {ServingsElements}", servingsElements);
-        logger.LogTrace("List Containers: {ListContainers}", listContainers);
-
-        // Check whether lists are empty
+        ParsingHelper.VerifyRecipeWebsiteStructure(job.Url, recipeNameElements, servingsElements, ingredientElements);
 
         // Recipe Name
         var recipeName = recipeNameElements.First().TextContent.Trim();
@@ -31,9 +29,6 @@ public partial class KptnCookParser(ILogger<KptnCookParser> logger) : IParser {
         var servingsDescription = servingsElements.First().TextContent.Trim();
         var servingsMatch = ServingsRegex().Match(servingsDescription).Value;
         var servings = int.Parse(servingsMatch);
-
-        // Ingredients
-        var ingredientElements = listContainers[2].Children.Skip(2);
 
         return ParsingHelper.CreateResultFromIngredientParsing(
             ingredientElements,
