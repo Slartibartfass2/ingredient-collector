@@ -14,7 +14,7 @@
 
 <svelte:head><link href={favicon} rel="icon" /></svelte:head>
 
-<div class="flex h-screen w-screen flex-col items-start gap-4 p-4">
+<div class="flex h-screen w-screen flex-col items-start px-30 py-10">
     {@render children()}
 </div>
 
