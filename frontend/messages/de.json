@@ -1,4 +1,17 @@
 {
     "$schema": "https://inlang.com/schema/inlang-message-format",
-    "hello_world": "Hello, {name} from de!"
+    "recipe_entry": {
+        "open_menu": "Menu öffnen",
+        "url_placeholder": "Rezept URL",
+        "servings_placeholder": "Portionen"
+    },
+    "main_view": {
+        "add_recipe_btn_txt": "Rezept Hinzufügen",
+        "collect_ingredients_btn_txt": "Zutaten Sammeln"
+    },
+    "ingredients_output": {
+        "plaintext": "Klartext",
+        "markdown": "Markdown",
+        "textarea_placeholder": "Die gesammelten Zutaten werden hier aufgelistet."
+    }
 }

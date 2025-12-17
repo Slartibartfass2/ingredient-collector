@@ -1,4 +1,17 @@
 {
     "$schema": "https://inlang.com/schema/inlang-message-format",
-    "hello_world": "Hello, {name} from en!"
+    "recipe_entry": {
+        "open_menu": "Open menu",
+        "url_placeholder": "Recipe URL",
+        "servings_placeholder": "Servings"
+    },
+    "main_view": {
+        "add_recipe_btn_txt": "Add Recipe",
+        "collect_ingredients_btn_txt": "Collect Ingredients"
+    },
+    "ingredients_output": {
+        "plaintext": "Plaintext",
+        "markdown": "Markdown",
+        "textarea_placeholder": "The collected ingredients are listed here."
+    }
 }

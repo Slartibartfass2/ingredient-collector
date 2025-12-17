@@ -1,9 +1,7 @@
 <script lang="ts">
     import { setLocale } from "$lib/paraglide/runtime";
-    import { m } from "$lib/paraglide/messages.js";
 </script>
 
-<h1>{m.hello_world({ name: "SvelteKit User" })}</h1>
 <div>
     <button onclick={() => setLocale("en")} type="button">en</button>
     <button onclick={() => setLocale("de")} type="button">de</button>
