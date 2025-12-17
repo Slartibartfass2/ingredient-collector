@@ -3,7 +3,10 @@
     "recipe_entry": {
         "open_menu": "Menu öffnen",
         "url_placeholder": "Rezept URL",
-        "servings_placeholder": "Portionen"
+        "servings_placeholder": "Portionen",
+        "remove_recipe": "Rezept Entfernen",
+        "add_note": "Notiz Hinzufügen",
+        "modify_recipe": "Rezept Anpassen"
     },
     "main_view": {
         "add_recipe_btn_txt": "Rezept Hinzufügen",
