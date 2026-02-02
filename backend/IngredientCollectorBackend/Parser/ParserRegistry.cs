@@ -19,6 +19,13 @@ public static class ParserRegistry {
                 ["mobile.kptncook.com", "share.kptncook.com"],
                 new KptnCookParser(LoggerFactory.CreateLogger<KptnCookParser>())
             )
+        }, {
+            ParserType.Chefkoch,
+            new ParserMetadata(
+                ParserType.Chefkoch,
+                ["www.chefkoch.de"],
+                new ChefkochParser(LoggerFactory.CreateLogger<ChefkochParser>())
+            )
         }
     };
 

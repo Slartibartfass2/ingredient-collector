@@ -7,7 +7,7 @@ POST {{IngredientCollectorBackend_HostAddress}}/RecipeParser/parsing-jobs
 Content-Type: application/json
 
 {
-  "Url": "https://mobile.kptncook.com/recipe/pinterest/pinterest/3a7f0ea5?lang=de",
+  "Url": "https://www.chefkoch.de/rezepte/967311202389120/Suppe-von-rotem-Curry-mit-Kokosmilch-und-schwarzen-Linsen.html",
   "Servings": 4,
   "Locale": "de-DE"
 }
